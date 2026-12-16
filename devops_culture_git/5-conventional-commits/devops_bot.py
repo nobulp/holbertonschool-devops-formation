@@ -3,6 +3,11 @@
 
 
 def bot_status(name, energy):
+    if energy < 0:
+        energy = 0
+    elif energy > 100:
+        energy = 100
+
     return f"{name} is online with {energy}% energy"
 
 
