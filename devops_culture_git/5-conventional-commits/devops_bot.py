@@ -2,12 +2,17 @@
 """A tiny DevOps maintenance bot."""
 
 
-def bot_status(name, energy):
+def validate_energy(energy):
     if energy < 0:
         energy = 0
     elif energy > 100:
         energy = 100
 
+    return energy
+
+
+def bot_status(name, energy):
+    energy = validate_energy(energy)
     return f"{name} is online with {energy}% energy"
 
 
